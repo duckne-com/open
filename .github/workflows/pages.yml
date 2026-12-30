@@ -1,0 +1,48 @@
+# Checks site/ on every push and pull request, and publishes site/ to GitHub Pages from the
+# repository's default branch (develop or main). Repository Settings → Pages → Build and
+# deployment → Source: GitHub Actions, not "Deploy from a branch" (README "Hosting").
+# Run it by hand from the Actions tab with "Run workflow".
+name: Deploy open.duckne.com
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm run check
+
+  deploy:
+    needs: check
+    # Only the default branch: the github-pages environment refuses other branches anyway.
+    if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      # Only site/ goes out: not the scripts, the README or this workflow.
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["JWWDV54LRM.com.duckne.mobile"],
+        "components": [
+          { "/": "/courses/?*", "comment": "A course: /courses/<miniapp id>/" }
+        ]
+      }
+    ]
+  }
+}

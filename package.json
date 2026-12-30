@@ -1,0 +1,13 @@
+{
+  "name": "duckne-open",
+  "private": true,
+  "description": "open.duckne.com: links that open a course in the duckne app. Plain HTML, no build.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}
